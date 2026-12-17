@@ -28,28 +28,22 @@ mobileMenu.addEventListener("change", closeMenu);
 
 if ("IntersectionObserver" in window && !motionPreference.matches) {
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.08 });
-  document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
-  document.documentElement.classList.add("scroll-reveal");
-}
+    let enteringCard = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) {
+        target.classList.add("will-reveal");
+        continue;
+      }
 
-const hero = document.querySelector(".hero");
-let heroFrame = 0;
-function updateHero() {
-  if (heroFrame || motionPreference.matches) return;
-  heroFrame = window.requestAnimationFrame(() => {
-    const top = hero.getBoundingClientRect().top;
-    hero.style.setProperty("--hero-shift", Math.min(47, Math.max(0, -top * 0.12)) + "px");
-    heroFrame = 0;
-  });
+      if (target.classList.contains("will-reveal") && target.classList.contains("service-card")) {
+        target.style.setProperty("--reveal-delay", Math.min(enteringCard++, 2) * 65 + "ms");
+      }
+      target.classList.remove("will-reveal");
+      observer.unobserve(target);
+    }
+  }, { threshold: 0.08, rootMargin: "0px 0px -24px" });
+  document.querySelectorAll(".reveal, .service-card").forEach(element => observer.observe(element));
 }
-window.addEventListener("scroll", updateHero, { passive: true });
-updateHero();
 
 const track = document.querySelector(".service-track");
 const cards = [...track.querySelectorAll(".service-card")];
@@ -65,10 +59,10 @@ function cardOffset(card) {
 
 function updateControls() {
   const limit = Math.max(0, track.scrollWidth - track.clientWidth);
-  previous.disabled = track.scrollLeft < 2;
-  next.disabled = track.scrollLeft >= limit - 2;
-  controls.style.setProperty("--scroll-progress", (limit ? track.scrollLeft / limit * 100 : 100) + "%");
-
+  const offset = track.scrollLeft;
+  previous.disabled = offset < 2;
+  next.disabled = offset >= limit - 2;
+  controls.style.setProperty("--scroll-progress", limit ? Math.min(1, Math.max(0, offset / limit)) : 1);
 }
 
 function selectCard(card) {
