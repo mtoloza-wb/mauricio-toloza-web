@@ -27,22 +27,26 @@ document.addEventListener("keydown", event => {
 mobileMenu.addEventListener("change", closeMenu);
 
 if ("IntersectionObserver" in window && !motionPreference.matches) {
+  const revealThreshold = 0.15;
+  const staggerStep = 100;
   const observer = new IntersectionObserver(entries => {
-    let enteringCard = 0;
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) {
-        target.classList.add("will-reveal");
-        continue;
-      }
+    let cardDelay = 0;
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (!isIntersecting || intersectionRatio < revealThreshold) continue;
 
-      if (target.classList.contains("will-reveal") && target.classList.contains("service-card")) {
-        target.style.setProperty("--reveal-delay", Math.min(enteringCard++, 2) * 65 + "ms");
+      if (target.classList.contains("service-card")) {
+        target.style.setProperty("--reveal-stagger", cardDelay + "ms");
+        cardDelay += staggerStep;
       }
       target.classList.remove("will-reveal");
       observer.unobserve(target);
     }
-  }, { threshold: 0.08, rootMargin: "0px 0px -24px" });
-  document.querySelectorAll(".reveal, .service-card").forEach(element => observer.observe(element));
+  }, { threshold: revealThreshold });
+
+  for (const element of document.querySelectorAll(".reveal, .service-card")) {
+    element.classList.add("will-reveal");
+    observer.observe(element);
+  }
 }
 
 const track = document.querySelector(".service-track");

@@ -55,12 +55,12 @@ h2 em { color: var(--petrol); }
 .menu-toggle[aria-expanded="true"] span::before, .menu-toggle[aria-expanded="true"] span::after { content: ""; position: absolute; top: 4px; left: 0; width: 15px; border-top: 1px solid; transform: rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg); }
 
-.hero { isolation: isolate; position: relative; overflow: hidden; color: var(--paper); background: var(--deep); }
+.hero { isolation: isolate; position: relative; overflow: hidden; color: var(--paper); background: var(--deep); animation: hero-arrival 0.6s ease-out; }
+.hero:focus-within { animation: none; }
 .hero-image, .hero-shade, .hero-axis { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .hero-image {
   inset: -6% 0;
   background: #07363e url("assets/obra-bim.webp") center 53% / cover no-repeat;
-  animation: hero-image-in 880ms var(--ease-out) 155ms backwards;
 }
 .hero-shade { background: linear-gradient(90deg,#05282ff7 0%,#05282fea 24%,#062932ac 47%,#06293208 82%),linear-gradient(0deg,#05282fe0,transparent 32%); }
 .hero-axis { left: auto; right: max(4vw, calc((100% - 1240px) / 2)); top: 12%; bottom: 16%; width: 32%; border-right: 1px solid #d2efa550; }
@@ -72,14 +72,7 @@ h2 em { color: var(--petrol); }
 .hero h1 { font-size: clamp(3.7rem, 7.1vw, 7.2rem); font-weight: 800; line-height: .94; margin-block: 30px 26px; letter-spacing: -.078em; }
 .hero h1 em { color: var(--lime); }
 .line { display: block; overflow: hidden; padding-bottom: .105em; margin-bottom: -.105em; }
-.line > span { display: block; animation: line-in 730ms var(--ease-out) 95ms backwards; }
-.line:nth-child(2) > span { animation-delay: 175ms; }
-.hero-enter { animation: fade-up 580ms var(--ease-out) var(--enter-delay, 30ms) backwards; }
-.hero-description { --enter-delay: 290ms; }
-.hero-actions .button { animation: fade-up 540ms var(--ease-out) 375ms backwards; }
-.hero-actions .button + .button { animation-delay: 445ms; }
-.hero-bottom { --enter-delay: 520ms; }
-.hero :is(.hero-enter, .hero-actions .button):focus-within { animation: none; }
+.line > span { display: block; }
 .hero-description { font-size: clamp(1.05rem, 1.5vw, 1.24rem); line-height: 1.62; max-width: 540px; color: #edf3f0; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 31px; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 20px; min-height: 52px; padding: 12px 21px; border: 1px solid transparent; border-radius: 999px; font-size: .92rem; font-weight: 800; transition: background-color var(--motion-ui) var(--ease-ui), color var(--motion-ui) var(--ease-ui),
@@ -95,29 +88,13 @@ h2 em { color: var(--petrol); }
 .hero-bottom i { display: inline-block; width: 11px; border-top: 1px solid var(--lime); }
 .scroll-link { display: flex; align-items: center; gap: 9px; }
 .scroll-link span { color: var(--lime); font-size: 1.15rem; }
-@keyframes line-in {
-  from { opacity: 0; translate: 0 100%; }
-  to { opacity: 1; translate: 0 0; }
+@keyframes hero-arrival {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes fade-up {
   from { opacity: 0; translate: 0 var(--enter-distance, 14px); }
   to { opacity: 1; translate: 0 0; }
-}
-@keyframes hero-image-in {
-  from { opacity: .55; scale: 1.036; }
-  to { opacity: 1; scale: 1; }
-}
-@keyframes hero-drift {
-  from { translate: 0 0; }
-  to { translate: 0 32px; }
-}
-@supports (animation-timeline: view()) {
-  .hero { view-timeline-name: --hero-view; }
-  .hero-image {
-    animation: hero-image-in 880ms var(--ease-out) 155ms backwards, hero-drift auto var(--ease-ui) both;
-    animation-timeline: auto, --hero-view;
-    animation-range: normal, exit 0% exit 100%;
-  }
 }
 
 .about-copy p:not(.kicker), .method-heading > p:last-child, .contact-copy > p:not(.kicker) { font-size: clamp(1rem, 1.45vw, 1.17rem); line-height: 1.65; color: var(--muted); }
@@ -147,7 +124,6 @@ h2 em { color: var(--petrol); }
   width: min(100%, 440px);
   aspect-ratio: 1.04;
   isolation: isolate;
-  animation: portrait-in 940ms var(--ease-out) 180ms backwards;
 }
 .portrait-frame img {
   width: 62%;
@@ -178,17 +154,9 @@ h2 em { color: var(--petrol); }
   border-radius: 50%;
   z-index: -1;
 }
-.portrait-orbit { border-right-color: var(--lime); border-bottom-color: var(--lime); animation: orbit-in 1080ms var(--ease-out) 245ms backwards; }
+.portrait-orbit { border-right-color: var(--lime); border-bottom-color: var(--lime); }
 .portrait-orbit::before { content: ""; inset: -7%; border-style: dashed; border-color: #d4f0dd45; }
 .portrait-orbit::after { content: ""; inset: auto 12% 10% auto; width: 8px; height: 8px; background: var(--lime); border: 0; }
-@keyframes portrait-in {
-  from { opacity: .08; transform: translateY(18px) scale(.94); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes orbit-in {
-  from { opacity: .12; transform: rotate(-52deg); }
-  to { opacity: 1; transform: rotate(0); }
-}
 .story { background: #eff4ef; }
 .story-layout { display: grid; gap: clamp(68px, 10vw, 156px); }
 .story-scene {
@@ -212,7 +180,6 @@ h2 em { color: var(--petrol); }
   border-radius: 14px;
   color: #edf5ec;
   box-shadow: 0 19px 45px #0639411a;
-  --reveal-delay: 75ms;
 }
 .scene-frame canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .scene-frame figcaption {
@@ -338,28 +305,27 @@ h2 em { color: var(--petrol); }
 .footer-up span { color: var(--lime); padding-left: 7px; }
 
 .reveal, .service-card {
-  --reveal-time: 570ms;
+  --reveal-time: 0.6s;
+  --reveal-delay: var(--reveal-stagger, 0s);
   --reveal-transition:
-    opacity var(--reveal-time) var(--ease-out) var(--reveal-delay, 0ms),
-    translate var(--reveal-time) var(--ease-out) var(--reveal-delay, 0ms);
+    opacity var(--reveal-time) ease-out var(--reveal-delay),
+    translate var(--reveal-time) ease-out var(--reveal-delay);
   transition: var(--reveal-transition);
 }
 .service-card {
-  --enter-distance: 14px;
   transition: var(--reveal-transition), transform var(--motion-ui) var(--ease-ui),
     border-color var(--motion-ui) var(--ease-ui), background-color var(--motion-ui) var(--ease-ui),
     box-shadow var(--motion-ui) var(--ease-ui);
 }
-:is(.executive-steps, .method-grid .steps, .about-copy, .contact-form) { --reveal-delay: 75ms; }
 .will-reveal:not(:focus-within) {
-  --reveal-time: 0ms;
-  --reveal-delay: 0ms;
+  --reveal-time: 0s;
+  --reveal-delay: 0s;
   opacity: 0;
-  translate: 0 var(--enter-distance, 18px);
+  translate: 0 20px;
 }
 :is(.reveal, .service-card):focus-within {
-  --reveal-time: 0ms;
-  --reveal-delay: 0ms !important;
+  --reveal-time: 0s;
+  --reveal-delay: 0s;
 }
 
 :is(.navigation a, .text-link, .card-detail, .card-action, .email-link, .social-links a, .footer-up, .scroll-link) {
@@ -437,10 +403,9 @@ h2 em { color: var(--petrol); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero-image, .line > span, .hero-enter, .hero-actions .button, .portrait-frame, .portrait-orbit, .steps details[open] > div,
-  .js .navigation.is-open { animation: none; }
+  .hero, .steps details[open] > div, .js .navigation.is-open { animation: none; }
   .will-reveal:not(:focus-within) { opacity: 1; translate: none; }
-  .reveal, .service-card { --reveal-time: 0ms; --reveal-delay: 0ms !important; }
+  .reveal, .service-card { --reveal-time: 0s; --reveal-delay: 0s; }
   .button:hover, .button:active, .service-card:hover,
   :is(.button, .nav-cta, .text-link, .card-detail, .card-action, .email-link, .social-links a, .footer-up, .scroll-link):hover > span {
     transform: none;
