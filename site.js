@@ -68,67 +68,35 @@ if ("IntersectionObserver" in window && !motionPreference.matches) {
 
 const track = document.querySelector(".service-track");
 const cards = [...track.querySelectorAll(".service-card")];
-const controls = document.querySelector(".service-controls");
-const previous = controls.querySelector('[data-scroll="-1"]');
-const next = controls.querySelector('[data-scroll="1"]');
 const tabs = [...document.querySelectorAll(".service-tabs a")];
-let selectedCard = cards[0];
 
-function cardOffset(card) {
-  return card.offsetLeft - cards[0].offsetLeft;
-}
-
-function updateControls() {
-  const limit = Math.max(0, track.scrollWidth - track.clientWidth);
-  const offset = track.scrollLeft;
-  previous.disabled = offset < 2;
-  next.disabled = offset >= limit - 2;
-  controls.style.setProperty("--scroll-progress", limit ? Math.min(1, Math.max(0, offset / limit)) : 1);
-}
-
-function selectCard(card) {
-  selectedCard.classList.remove("is-selected");
-  selectedCard = card;
-  card.classList.add("is-selected");
+function markTab(card) {
   for (const tab of tabs) {
     if (tab.hash === "#" + card.id) tab.setAttribute("aria-current", "true");
     else tab.removeAttribute("aria-current");
   }
 }
 
-function moveByCard(direction) {
-  const index = cards.indexOf(selectedCard);
-  const indexAfterMove = Math.max(0, Math.min(cards.length - 1, index + direction));
-  selectCard(cards[indexAfterMove]);
-  scrollTrack(direction * cardOffset(cards[1]));
+function openCard(card) {
+  card.open = true;
+  if (lenis) lenis.scrollTo(card, { offset: -80 });
+  else card.scrollIntoView({ behavior: motionPreference.matches ? "instant" : "smooth", block: "center" });
 }
 
-function scrollTrack(amount) {
-  track.scrollBy({ left: amount, behavior: motionPreference.matches ? "instant" : "smooth" });
-}
-
-for (const button of [previous, next]) {
-  button.addEventListener("click", () => moveByCard(Number(button.dataset.scroll)));
-}
 for (const tab of tabs) {
   tab.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const card = document.getElementById(tab.hash.slice(1));
     if (!card) return;
     event.preventDefault();
-    selectCard(card);
-    track.scrollTo({ left: cardOffset(card), behavior: motionPreference.matches ? "instant" : "smooth" });
+    openCard(card);
   });
 }
-track.addEventListener("keydown", event => {
-  if (event.target !== track || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-  event.preventDefault();
-  moveByCard(event.key === "ArrowLeft" ? -1 : 1);
-});
-track.addEventListener("scroll", updateControls, { passive: true });
-window.addEventListener("resize", updateControls);
-controls.hidden = false;
-updateControls();
+for (const card of cards) {
+  card.addEventListener("toggle", () => {
+    if (card.open) markTab(card);
+  });
+}
 
 const form = document.querySelector(".contact-form");
 const serviceField = form.elements.servicio;

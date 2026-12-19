@@ -104,55 +104,86 @@
           <li><a href="#gestion">Procesos y gestión</a></li>
           <li><a href="#sistemas">Sistemas e IA</a></li>
         </ul>
-        <div class="service-track" tabindex="0" aria-label="Catálogo de servicios">
-          <article class="service-card featured" id="consultoria">
-            <div class="service-top"><span class="service-category">Asesoramiento individual y para empresas</span><span class="service-symbol" aria-hidden="true">⊙</span></div>
-            <h3>Consultoría 1 a 1 y diagnóstico</h3>
-            <p>Traé un problema puntual de tu proyecto, o pedí un diagnóstico más completo de cómo se organiza tu equipo y qué conviene priorizar.</p>
-            <ul><li>Revisión de una dificultad técnica concreta</li><li>Diagnóstico de procesos, roles y herramientas para empresas</li><li>Mapa de brechas, prioridades y hoja de ruta</li><li>Te llevás una recomendación técnica y próximos pasos concretos</li></ul>
-            <a class="card-action" href="#consultas" data-service="consultoria">Consultar por una sesión o diagnóstico <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="service-card" id="proyecto-ejecutivo">
-            <div class="service-top"><span class="service-category">Arquitectura e ingeniería</span><span class="service-symbol" aria-hidden="true">⊞</span></div>
-            <h3>Desarrollo de proyecto ejecutivo en BIM</h3>
-            <p>Del anteproyecto a la documentación coordinada para construir, con arquitectura, estructuras e instalaciones según el alcance acordado.</p>
-            <ul><li>Proyecto de arquitectura y coordinación de ingenierías</li><li>Planos, detalles, especificaciones y cómputo métrico</li><li>Modelos federados y seguimiento de interferencias</li></ul>
-            <a class="card-detail" href="#alcance-ejecutivo">Ver alcance y entregables <span aria-hidden="true">↓</span></a>
-            <a class="card-action" href="#consultas" data-service="proyecto-ejecutivo">Consultar por proyecto ejecutivo <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="service-card" id="bim">
-            <div class="service-top"><span class="service-category">BIM e información</span><span class="service-symbol" aria-hidden="true">▧</span></div>
-            <h3>Implementación BIM y transformación digital</h3>
-            <p>Definimos el flujo que tu equipo necesita para coordinar modelos, controlar entregables y gestionar la información del proyecto.</p>
-            <ul><li>Estándares ISO 19650, EIR y plan de ejecución BIM</li><li>Entorno común de datos (CDE)</li><li>Coordinación multidisciplinaria y formación por rol</li></ul>
-            <a class="card-action" href="#consultas" data-service="bim">Consultar por BIM <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="service-card" id="formacion">
-            <div class="service-top"><span class="service-category">Profesionales y equipos</span><span class="service-symbol" aria-hidden="true">◫</span></div>
-            <h3>Formación y capacitación BIM</h3>
-            <p>Talleres y clínicas con ejercicios que podés aplicar en proyectos de edificación e infraestructura.</p>
-            <ul><li>BIM y gestión de información en proyectos</li><li>Formación práctica en Revit y Civil 3D</li><li>Capacitación para equipos según sus roles</li></ul>
-            <a class="card-action" href="#consultas" data-service="formacion">Consultar por formación <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="service-card" id="gestion">
-            <div class="service-top"><span class="service-category">Gestión de proyectos</span><span class="service-symbol" aria-hidden="true">≡</span></div>
-            <h3>Procesos y control de proyectos</h3>
-            <p>Definimos una forma común de planificar y controlar proyectos para detectar desvíos a tiempo.</p>
-            <ul><li>Roles, aprobaciones y procedimientos</li><li>Planificación de plazos, costos y recursos</li><li>Indicadores de avance y tableros</li></ul>
-            <a class="card-action" href="#consultas" data-service="gestion">Consultar por gestión <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="service-card" id="sistemas">
-            <div class="service-top"><span class="service-category">Datos y automatización</span><span class="service-symbol" aria-hidden="true">⌘</span></div>
-            <h3>Sistemas digitales e IA aplicada</h3>
-            <p>Conectamos la información de oficina técnica, obra y gestión para reducir cargas manuales y mejorar el seguimiento.</p>
-            <ul><li>Selección e integración de sistemas</li><li>ERP, BI y GIS según el proyecto</li><li>Automatización de reportes e IA con revisión humana</li></ul>
-            <a class="card-action" href="#consultas" data-service="sistemas">Consultar por sistemas <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-        <div class="service-controls" hidden>
-          <div class="service-progress" aria-hidden="true"><span></span></div>
-          <button type="button" data-scroll="-1" aria-label="Servicio anterior">←</button>
-          <button type="button" data-scroll="1" aria-label="Servicio siguiente">→</button>
+        <div class="service-track" aria-label="Catálogo de servicios">
+          <details class="service-card featured" id="consultoria" name="servicios" open>
+            <summary>
+              <div class="service-top"><span class="service-category">Asesoramiento individual y para empresas</span><span class="service-symbol" aria-hidden="true">⊙</span></div>
+              <h3>Consultoría 1 a 1 y diagnóstico</h3>
+              <p>Traé un problema puntual de tu proyecto, o pedí un diagnóstico más completo de cómo se organiza tu equipo y qué conviene priorizar.</p>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div>
+              <ul><li>Revisión de una dificultad técnica concreta</li><li>Diagnóstico de procesos, roles y herramientas para empresas</li><li>Mapa de brechas, prioridades y hoja de ruta</li><li>Te llevás una recomendación técnica y próximos pasos concretos</li></ul>
+              <a class="card-action" href="#consultas" data-service="consultoria">Consultar por una sesión o diagnóstico <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="service-card" id="proyecto-ejecutivo" name="servicios">
+            <summary>
+              <div class="service-top"><span class="service-category">Arquitectura e ingeniería</span><span class="service-symbol" aria-hidden="true">⊞</span></div>
+              <h3>Desarrollo de proyecto ejecutivo en BIM</h3>
+              <p>Del anteproyecto a la documentación coordinada para construir, con arquitectura, estructuras e instalaciones según el alcance acordado.</p>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div>
+              <ul><li>Proyecto de arquitectura y coordinación de ingenierías</li><li>Planos, detalles, especificaciones y cómputo métrico</li><li>Modelos federados y seguimiento de interferencias</li></ul>
+              <ol class="service-stages">
+                <li><span>01</span> Base y anteproyecto coordinado</li>
+                <li><span>02</span> Proyecto ejecutivo e ingenierías</li>
+                <li><span>03</span> Ingeniería de detalle y cómputo</li>
+                <li><span>04</span> Emisión para construcción</li>
+              </ol>
+              <a class="card-detail" href="#alcance-ejecutivo">Ver el detalle de cada etapa <span aria-hidden="true">↓</span></a>
+              <a class="card-action" href="#consultas" data-service="proyecto-ejecutivo">Consultar por proyecto ejecutivo <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="service-card" id="bim" name="servicios">
+            <summary>
+              <div class="service-top"><span class="service-category">BIM e información</span><span class="service-symbol" aria-hidden="true">▧</span></div>
+              <h3>Implementación BIM y transformación digital</h3>
+              <p>Definimos el flujo que tu equipo necesita para coordinar modelos, controlar entregables y gestionar la información del proyecto.</p>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div>
+              <ul><li>Estándares ISO 19650, EIR y plan de ejecución BIM</li><li>Entorno común de datos (CDE)</li><li>Coordinación multidisciplinaria y formación por rol</li></ul>
+              <a class="card-action" href="#consultas" data-service="bim">Consultar por BIM <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="service-card" id="formacion" name="servicios">
+            <summary>
+              <div class="service-top"><span class="service-category">Profesionales y equipos</span><span class="service-symbol" aria-hidden="true">◫</span></div>
+              <h3>Formación y capacitación BIM</h3>
+              <p>Talleres y clínicas con ejercicios que podés aplicar en proyectos de edificación e infraestructura.</p>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div>
+              <ul><li>BIM y gestión de información en proyectos</li><li>Formación práctica en Revit y Civil 3D</li><li>Capacitación para equipos según sus roles</li></ul>
+              <a class="card-action" href="#consultas" data-service="formacion">Consultar por formación <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="service-card" id="gestion" name="servicios">
+            <summary>
+              <div class="service-top"><span class="service-category">Gestión de proyectos</span><span class="service-symbol" aria-hidden="true">≡</span></div>
+              <h3>Procesos y control de proyectos</h3>
+              <p>Definimos una forma común de planificar y controlar proyectos para detectar desvíos a tiempo.</p>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div>
+              <ul><li>Roles, aprobaciones y procedimientos</li><li>Planificación de plazos, costos y recursos</li><li>Indicadores de avance y tableros</li></ul>
+              <a class="card-action" href="#consultas" data-service="gestion">Consultar por gestión <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
+          <details class="service-card" id="sistemas" name="servicios">
+            <summary>
+              <div class="service-top"><span class="service-category">Datos y automatización</span><span class="service-symbol" aria-hidden="true">⌘</span></div>
+              <h3>Sistemas digitales e IA aplicada</h3>
+              <p>Conectamos la información de oficina técnica, obra y gestión para reducir cargas manuales y mejorar el seguimiento.</p>
+              <i aria-hidden="true"></i>
+            </summary>
+            <div>
+              <ul><li>Selección e integración de sistemas</li><li>ERP, BI y GIS según el proyecto</li><li>Automatización de reportes e IA con revisión humana</li></ul>
+              <a class="card-action" href="#consultas" data-service="sistemas">Consultar por sistemas <span aria-hidden="true">↗</span></a>
+            </div>
+          </details>
         </div>
       </div>
     </section>
