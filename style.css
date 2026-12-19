@@ -414,6 +414,8 @@ h2 em { color: var(--petrol); }
 }
 .portfolio-name { display: grid; gap: 6px; font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
 .portfolio-name small { font-size: .8rem; font-weight: 600; letter-spacing: 0; color: #9fbcb8; }
+.portfolio-name a { font-size: .78rem; font-weight: 800; letter-spacing: 0; color: var(--lime); text-decoration: underline; text-underline-offset: 3px; transition: color var(--motion-ui) var(--ease-ui); }
+.portfolio-name a:hover { color: var(--paper); }
 .portfolio-index { display: none; }
 @media (min-width: 761px) {
   .portfolio-piece { aspect-ratio: 16 / 9; max-height: 86svh; margin-inline: auto; }
@@ -486,6 +488,7 @@ h2 em { color: var(--petrol); }
 .is-horizontal .portfolio-caption { top: calc(78% + 22px); grid-template-columns: 1fr; right: auto; max-width: 40%; }
 .is-horizontal .portfolio-name { font-size: clamp(1.6rem, 3vw, 2.6rem); }
 .is-horizontal .portfolio-name small { font-size: .88rem; }
+.is-horizontal .portfolio-name a { font-size: .85rem; }
 .is-horizontal .portfolio-index {
   position: absolute;
   z-index: 3;
