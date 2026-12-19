@@ -281,7 +281,7 @@ if ("IntersectionObserver" in window) {
           scrollTrigger: {
             trigger: portfolio,
             start: () => "top " + headerOffset() + "px",
-            end: () => "+=" + window.innerWidth * 2,
+            end: () => "+=" + window.innerWidth * 1,
             pin: true,
             scrub: .6,
             anticipatePin: 1,
