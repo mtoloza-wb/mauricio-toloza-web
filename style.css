@@ -227,8 +227,8 @@ h2 em { color: var(--petrol); }
 /* --- hero indicators: integrated row, no boxes --- */
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 540px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 720px;
   margin: 36px 0 0;
   padding: 18px 0 0;
   list-style: none;
@@ -716,8 +716,9 @@ h2 em { color: var(--petrol); }
   .hero-bottom > span { display: none; }
   .method-grid, .contact-grid, .executive-grid, .executive-options { grid-template-columns: 1fr; }
   .method-heading, .executive-intro { position: static; }
-  .hero-stats { margin-top: 30px; padding-top: 14px; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; row-gap: 18px; margin-top: 30px; padding-top: 14px; }
   .hero-stats li { padding-inline: 12px; }
+  .hero-stats li:nth-child(2n+1) { padding-left: 0; border-left: 0; }
   .hero-stats strong { font-size: 1.35rem; }
   .hero-stat-label { font-size: .66rem; max-width: 12ch; }
   .story-aside { width: auto; }
