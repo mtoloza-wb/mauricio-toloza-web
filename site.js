@@ -2,6 +2,23 @@ document.documentElement.classList.add("js");
 
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const mobileMenu = window.matchMedia("(max-width: 760px)");
+
+/* --- motion engine: GSAP + ScrollTrigger + Lenis (vendored in assets/vendor) --- */
+const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+let lenis = null;
+if (hasGsap) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (!motionPreference.matches && typeof window.Lenis !== "undefined") {
+    lenis = new Lenis();
+    lenis.on("scroll", () => {
+      ScrollTrigger.update();
+      // escenas.js (loaded after this file) exposes scheduleScenes as a global
+      if (typeof window.scheduleScenes === "function") window.scheduleScenes();
+    });
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+}
 const menu = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".navigation");
 
@@ -187,3 +204,124 @@ draft.querySelector(".copy-draft").addEventListener("click", async () => {
 });
 
 form.hidden = false;
+
+/* --- motion v2: count-up, timeline progress, hero parallax, magnetic cta --- */
+
+const counters = [...document.querySelectorAll("[data-count]")];
+function showFinalCount(element) {
+  element.textContent = element.dataset.count + (element.dataset.suffix || "");
+}
+function runCountUp(element) {
+  const target = Number(element.dataset.count);
+  const suffix = element.dataset.suffix || "";
+  const duration = 900;
+  const start = performance.now();
+  function tick(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    element.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3))) + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+if (hasGsap && !motionPreference.matches) {
+  counters.forEach(element => ScrollTrigger.create({
+    trigger: element,
+    start: "top 85%",
+    once: true,
+    onEnter: () => runCountUp(element),
+  }));
+} else {
+  counters.forEach(showFinalCount);
+}
+
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-visible");
+      sectionObserver.unobserve(entry.target);
+    }
+  }, { threshold: .1 });
+  document.querySelectorAll(".section-enter").forEach(section => sectionObserver.observe(section));
+} else {
+  document.querySelectorAll(".section-enter").forEach(section => section.classList.add("is-visible"));
+}
+
+const timelineItems = [...document.querySelectorAll(".timeline-item")];
+if (timelineItems.length && hasGsap) {
+  timelineItems.forEach(item => ScrollTrigger.create({
+    trigger: item,
+    start: "top 70%",
+    end: "bottom 30%",
+    toggleClass: "is-active",
+  }));
+}
+
+const heroImage = document.querySelector(".hero-image");
+if (heroImage && hasGsap && !motionPreference.matches) {
+  // same curve as before: translateY = min(scrollY * .12, 60) -> 60px over the first 500px of page scroll
+  gsap.to(heroImage, {
+    y: 60,
+    ease: "none",
+    scrollTrigger: { trigger: ".hero", start: 0, end: 500, scrub: true },
+  });
+}
+
+const magneticButton = document.querySelector(".hero-actions .button.primary");
+if (magneticButton && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionPreference.matches) {
+  magneticButton.addEventListener("mousemove", event => {
+    const rect = magneticButton.getBoundingClientRect();
+    const x = (event.clientX - rect.left - rect.width / 2) * .22;
+    const y = (event.clientY - rect.top - rect.height / 2) * .32;
+    magneticButton.style.transform = "translate(" + x + "px, " + y + "px)";
+  });
+  magneticButton.addEventListener("mouseleave", () => {
+    magneticButton.style.transform = "";
+  });
+}
+
+/* --- portfolio: numbered index switches the stage --- */
+
+const portfolioStage = document.querySelector(".portfolio-stage");
+if (portfolioStage) {
+  const portfolioTabs = [...portfolioStage.querySelectorAll(".portfolio-item")];
+  const portfolioFrames = [...portfolioStage.querySelectorAll(".portfolio-frame")];
+
+  function selectPiece(tab, moveFocus) {
+    for (const item of portfolioTabs) {
+      const active = item === tab;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+    }
+    for (const frame of portfolioFrames) {
+      frame.classList.toggle("is-active", frame.id === tab.getAttribute("aria-controls"));
+    }
+    if (moveFocus) tab.focus();
+  }
+
+  for (const tab of portfolioTabs) {
+    tab.addEventListener("click", () => selectPiece(tab, false));
+    tab.addEventListener("keydown", event => {
+      const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      const index = portfolioTabs.indexOf(tab);
+      const nextIndex = (index + keys[event.key] + portfolioTabs.length) % portfolioTabs.length;
+      selectPiece(portfolioTabs[nextIndex], true);
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const stageObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        portfolioStage.classList.add("is-live");
+        stageObserver.unobserve(entry.target);
+      }
+    }, { threshold: .35 });
+    stageObserver.observe(portfolioStage);
+  } else {
+    portfolioStage.classList.add("is-live");
+  }
+}

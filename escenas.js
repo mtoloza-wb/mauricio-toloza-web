@@ -1,4 +1,5 @@
 const scenePreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+let flowPhase = 0;
 const scenes = [...document.querySelectorAll("[data-scene]")].map(element => ({
   element,
   context: element.querySelector("canvas").getContext("2d"),
@@ -78,6 +79,27 @@ function drawSystems(context, progress) {
   context.fillStyle = "#103841";
   context.fillText("Proyecto piloto", 320, 279);
   context.globalAlpha = 1;
+
+  if (progress > .92 && !scenePreference.matches) {
+    const allPoints = systemNodes.flatMap(node => node.points).concat([[320, 199], [320, 250]]);
+    for (let index = 0; index < allPoints.length - 1; index++) {
+      const [x1, y1] = allPoints[index];
+      const [x2, y2] = allPoints[index + 1];
+      const segmentLength = Math.hypot(x2 - x1, y2 - y1);
+      for (let step = 0; step < segmentLength; step += 26) {
+        const localPhase = ((step + flowPhase) % 26) / 26;
+        if (localPhase > .4) continue;
+        const px = mix(x1, x2, step / segmentLength);
+        const py = mix(y1, y2, step / segmentLength);
+        context.beginPath();
+        context.arc(px, py, 2, 0, 2 * Math.PI);
+        context.fillStyle = lime;
+        context.globalAlpha = 1 - localPhase * 2;
+        context.fill();
+      }
+    }
+    context.globalAlpha = 1;
+  }
 }
 
 function project(x, y, z = 0) {
@@ -127,6 +149,20 @@ function drawModel(context, progress) {
     trace(context, [project(x, 2.1, 0), project(x, 2.1, 136)], "#9acfd5", 1, 1);
   }
   context.globalAlpha = 1;
+
+  const phaseIndex = Math.min(4, Math.floor(progress * 1.52 * 5));
+  context.textAlign = "left";
+  context.textBaseline = "alphabetic";
+  context.font = "800 13px Manrope, sans-serif";
+  context.fillStyle = "#c6e53b";
+  context.fillText("FASE 4D · " + String(phaseIndex + 1).padStart(2, "0") + " / 05", 18, 24);
+
+  const barY = 342, barX = 18, barW = 604;
+  context.strokeStyle = "#35636a";
+  context.lineWidth = 1;
+  context.strokeRect(barX, barY, barW, 6);
+  context.fillStyle = "#c6e53b";
+  context.fillRect(barX, barY, barW * clamp(progress * 1.08), 6);
 }
 
 function draw(scene, progress) {
@@ -146,14 +182,28 @@ function scheduleScenes() {
   if (!sceneFrame && activeScenes.size) sceneFrame = requestAnimationFrame(renderScenes);
 }
 
+const sceneStart = performance.now();
 function renderScenes() {
   sceneFrame = 0;
   const resting = scenePreference.matches;
   const viewport = window.innerHeight;
+  let hasFlowingScene = false;
   for (const scene of activeScenes) {
     const top = scene.context.canvas.getBoundingClientRect().top;
-    const progress = resting ? 1 : .19 + .81 * clamp((viewport * .92 - top) / (viewport * .75));
+    let progress = resting ? 1 : .19 + .81 * clamp((viewport * .92 - top) / (viewport * .75));
+    // intro scenes (hero ghost model) build over time on load, then follow scroll
+    if (!resting && "sceneIntro" in scene.element.dataset) {
+      const intro = smooth(clamp((performance.now() - sceneStart - 500) / 2600));
+      progress = Math.min(progress, intro);
+      if (intro < 1) hasFlowingScene = true;
+    }
+    if (scene.element.dataset.scene === "sistemas" && progress > .92) hasFlowingScene = true;
+    scene.progress = -1;
     draw(scene, progress);
+  }
+  if (hasFlowingScene && !resting) {
+    flowPhase = (flowPhase + 1) % 26;
+    sceneFrame = requestAnimationFrame(renderScenes);
   }
 }
 
@@ -164,7 +214,7 @@ function resizeScenes() {
     canvas.width = Math.round(640 * scale);
     canvas.height = Math.round(360 * scale);
     scene.progress = -1;
-    draw(scene, scenePreference.matches ? 1 : .19);
+    draw(scene, scenePreference.matches ? 1 : ("sceneIntro" in scene.element.dataset ? 0 : .19));
   }
   scheduleScenes();
 }

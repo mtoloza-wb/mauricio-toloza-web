@@ -11,9 +11,14 @@
   <link rel="icon" href="assets/isotipo_negativo.webp" type="image/webp">
   <link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/obra-bim.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=scroll-reveal">
-  <script src="site.js?v=scroll-reveal" defer></script>
-  <script src="escenas.js" defer></script>
+  <link rel="preload" href="assets/mauricio-recorte.webp" as="image">
+  <link rel="stylesheet" href="assets/vendor/lenis.css?v=1.1.18">
+  <link rel="stylesheet" href="style.css?v=motion-v3">
+  <script defer src="assets/vendor/gsap.min.js?v=3.12.5"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js?v=3.12.5"></script>
+  <script defer src="assets/vendor/lenis.min.js?v=1.1.18"></script>
+  <script src="site.js?v=motion-v3" defer></script>
+  <script src="escenas.js?v=motion-v3" defer></script>
   <title>Mauricio Toloza · Ingeniería digital para la construcción</title>
 </head>
 <body id="inicio">
@@ -26,9 +31,9 @@
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion">Menú <span aria-hidden="true"></span></button>
       <nav class="navigation" id="navegacion" aria-label="Principal">
+        <a href="#sobre-mi">Sobre mí</a>
         <a href="#servicios">Servicios</a>
         <a href="#metodo">Cómo trabajo</a>
-        <a href="#sobre-mi">Sobre mí</a>
         <a class="nav-cta" aria-label="Escribime por WhatsApp" href="https://wa.me/5491151627637?text=Hola%20Mauricio%2C%20vi%20tu%20web%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Escribime <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -38,7 +43,6 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-image" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-axis" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="kicker"><span class="signal" aria-hidden="true"></span> Mauricio Toloza · Arquitecto y especialista BIM</p>
@@ -53,10 +57,13 @@
           </div>
         </div>
         <figure class="hero-profile">
-          <div class="portrait-frame">
-            <div class="portrait-grid" aria-hidden="true"></div>
-            <div class="portrait-orbit" aria-hidden="true"></div>
-            <img src="assets/mauricio.webp" width="240" height="240" alt="Retrato de Mauricio Toloza" fetchpriority="high">
+          <div class="hero-ghost" data-scene="modelo" data-scene-intro aria-hidden="true"><canvas width="640" height="360"></canvas></div>
+          <div class="hero-datum" aria-hidden="true">
+            <span class="hero-datum-label">N +0.00</span>
+            <i></i><i></i>
+          </div>
+          <div class="hero-portrait">
+            <img src="assets/mauricio-recorte.webp" width="720" height="670" alt="Retrato de Mauricio Toloza" fetchpriority="high">
           </div>
         </figure>
         <div class="hero-bottom">
@@ -66,7 +73,51 @@
       </div>
     </section>
 
-    <section class="section story" id="enfoque" aria-label="Implementación BIM y proyecto ejecutivo">
+    <section class="impact" aria-label="En números">
+      <div class="shell impact-row">
+        <div class="impact-stat reveal">
+          <strong data-count="15" data-suffix="+">0</strong>
+          <span>Años en edificación e infraestructura</span>
+        </div>
+        <div class="impact-stat reveal">
+          <strong data-count="3">0</strong>
+          <span>Implementaciones BIM consolidadas en organizaciones distintas</span>
+        </div>
+        <div class="impact-stat reveal">
+          <strong data-count="1000" data-suffix="+">0</strong>
+          <span>Personas capacitadas</span>
+        </div>
+        <div class="impact-stat reveal">
+          <strong class="impact-text">ISO 19650</strong>
+          <span>Estándar de gestión de información BIM</span>
+        </div>
+        <div class="impact-stat reveal">
+          <strong class="impact-text">UNMDP · UBA</strong>
+          <span>Formación de base y especialización ferroviaria</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-enter about" id="sobre-mi">
+      <div class="shell about-grid">
+        <div class="about-visual reveal">
+          <img class="about-photo" src="assets/mauricio.webp" alt="Retrato de Mauricio Toloza" width="320" height="320" loading="lazy">
+          <div class="brand-stamp"><img src="assets/isotipo_negativo.webp" alt="" width="33" height="46"></div>
+        </div>
+        <div class="about-copy reveal">
+          <p class="kicker">Sobre mí</p>
+          <h2>Soy Mauricio <em>Toloza.</em></h2>
+          <p>Soy arquitecto y docente. Hace más de quince años trabajo en proyectos de edificación e infraestructura, desde la dirección e inspección de obra hasta la implementación de BIM y sistemas de gestión.</p>
+          <p>Trabajo con constructoras, desarrolladoras y estudios que necesitan coordinar equipos, estandarizar la documentación y usar los datos del proyecto para tomar decisiones. En docencia, llevo esas experiencias a ejercicios que los equipos pueden aplicar a su trabajo.</p>
+          <div class="about-links">
+            <a class="text-link" href="#consultas">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://ar.linkedin.com/in/mauricio-toloza-6a84816b" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-enter story" id="enfoque" aria-label="Implementación BIM y proyecto ejecutivo">
       <div class="shell story-layout">
         <article class="story-scene" data-scene="sistemas">
           <div class="story-copy reveal">
@@ -85,7 +136,6 @@
             <p class="kicker">Proyecto ejecutivo en BIM</p>
             <h2>De las disciplinas <em>a un modelo coordinado.</em></h2>
             <p>Integramos arquitectura, estructura e instalaciones y resolvemos sus interferencias para emitir planos, detalles y cómputos coherentes con el modelo.</p>
-            <a class="text-link" href="#alcance-ejecutivo">Explorá los entregables <span aria-hidden="true">↓</span></a>
           </div>
           <figure class="scene-frame reveal">
             <canvas aria-hidden="true" width="640" height="360"></canvas>
@@ -95,7 +145,7 @@
       </div>
     </section>
 
-    <section class="section services" id="servicios" aria-labelledby="service-title">
+    <section class="section section-enter services" id="servicios" aria-labelledby="service-title">
       <div class="shell">
         <div class="section-head reveal">
           <div>
@@ -174,7 +224,194 @@
       </div>
     </section>
 
-    <section class="section executive" id="alcance-ejecutivo" aria-labelledby="executive-title">
+    <section class="section section-enter portfolio" id="portafolio" aria-labelledby="portfolio-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker"><span class="signal" aria-hidden="true"></span> Portafolio</p>
+            <h2 id="portfolio-title">Modelos <em>en movimiento.</em></h2>
+          </div>
+          <p>Tres piezas para ver cómo se piensa, se coordina y se construye un proyecto en BIM.</p>
+        </div>
+        <div class="portfolio-stage reveal">
+          <ol class="portfolio-list" role="tablist" aria-label="Piezas del portafolio">
+          <li role="presentation">
+            <button class="portfolio-item is-active" type="button" role="tab" id="pieza-tab-1" aria-selected="true" aria-controls="pieza-1">
+              <span class="portfolio-num" aria-hidden="true">01</span>
+              <span class="portfolio-name">Vivienda<small>Modelo residencial y recorrido</small></span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button class="portfolio-item" type="button" role="tab" id="pieza-tab-2" aria-selected="false" aria-controls="pieza-2" tabindex="-1">
+              <span class="portfolio-num" aria-hidden="true">02</span>
+              <span class="portfolio-name">Estación ferroviaria<small>Andenes, cubierta y accesos</small></span>
+            </button>
+          </li>
+          <li role="presentation">
+            <button class="portfolio-item" type="button" role="tab" id="pieza-tab-3" aria-selected="false" aria-controls="pieza-3" tabindex="-1">
+              <span class="portfolio-num" aria-hidden="true">03</span>
+              <span class="portfolio-name">Corredor vial · Edificio<small>Trazado en Civil 3D y edificio en BIM</small></span>
+            </button>
+          </li>
+          </ol>
+          <div class="portfolio-screen">
+            <span class="portfolio-crop" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="portfolio-tag"><span class="signal" aria-hidden="true"></span> En producción</span>
+            <span class="portfolio-scan" aria-hidden="true"></span>
+          <figure class="portfolio-frame is-active" role="tabpanel" id="pieza-1" aria-labelledby="pieza-tab-1">
+            <svg class="portfolio-drawing" viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M275.9 56.5 L88.8 164.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M299.2 70.0 L112.2 178.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M322.6 83.5 L135.6 191.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M346.0 97.0 L158.9 205.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M369.4 110.5 L182.3 218.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M392.8 124.0 L205.7 232.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M416.1 137.5 L229.1 245.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M439.5 151.0 L252.5 259.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M462.9 164.5 L275.9 272.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M486.3 178.0 L299.2 286.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M509.7 191.5 L322.6 299.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M533.1 205.0 L346.0 313.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M556.4 218.5 L369.4 326.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M275.9 56.5 L556.4 218.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M252.5 70.0 L533.1 232.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M229.1 83.5 L509.7 245.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M205.7 97.0 L486.3 259.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M182.3 110.5 L462.9 272.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M158.9 124.0 L439.5 286.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M135.6 137.5 L416.1 299.5"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M112.2 151.0 L392.8 313.0"/>
+            <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M88.8 164.5 L369.4 326.5"/>
+            <path class="draw pf-line" style="--d:0.10s" pathLength="1" d="M346.0 124.0 L486.3 205.0 L392.8 259.0 L252.5 178.0 Z"/>
+            <path class="draw pf-line" style="--d:0.35s" pathLength="1" d="M346.0 124.0 L346.0 53.8"/>
+            <path class="draw pf-line" style="--d:0.35s" pathLength="1" d="M486.3 205.0 L486.3 134.8"/>
+            <path class="draw pf-line" style="--d:0.35s" pathLength="1" d="M392.8 259.0 L392.8 188.8"/>
+            <path class="draw pf-line" style="--d:0.35s" pathLength="1" d="M252.5 178.0 L252.5 107.8"/>
+            <path class="draw pf-line" style="--d:0.60s" pathLength="1" d="M346.0 53.8 L486.3 134.8 L392.8 188.8 L252.5 107.8 Z"/>
+            <path class="draw pf-line" style="--d:0.85s" pathLength="1" d="M346.0 53.8 L299.2 37.6 L252.5 107.8"/>
+            <path class="draw pf-line" style="--d:0.85s" pathLength="1" d="M486.3 134.8 L439.5 118.6 L392.8 188.8"/>
+            <path class="draw pf-accent" style="--d:1.05s" pathLength="1" d="M299.2 37.6 L439.5 118.6"/>
+            <path class="draw pf-accent" style="--d:1.25s" pathLength="1" d="M275.9 191.5 L275.9 140.2 L296.9 152.3 L296.9 203.6"/>
+            <path class="draw pf-soft" style="--d:1.35s" pathLength="1" d="M317.9 191.5 L317.9 164.5 L341.3 178.0 L341.3 205.0 Z"/>
+            <path class="draw pf-soft" style="--d:1.35s" pathLength="1" d="M353.0 211.7 L353.0 184.8 L376.4 198.2 L376.4 225.2 Z"/>
+            <path class="draw pf-soft" style="--d:1.40s" pathLength="1" d="M462.9 194.2 L462.9 167.2 L425.5 188.8 L425.5 215.8 Z"/>
+            <path class="draw pf-soft" style="--d:0.50s" pathLength="1" d="M247.8 94.3 L322.6 137.5 L252.5 178.0 L177.6 134.8 Z"/>
+            <path class="draw pf-soft" style="--d:0.70s" pathLength="1" d="M247.8 94.3 L247.8 43.0"/>
+            <path class="draw pf-soft" style="--d:0.70s" pathLength="1" d="M177.6 134.8 L177.6 83.5"/>
+            <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M247.8 43.0 L322.6 86.2"/>
+            <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M177.6 83.5 L252.5 126.7"/>
+            <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M247.8 43.0 L177.6 83.5"/>
+            <path class="draw pf-route" style="--d:1.60s" pathLength="1" d="M149.6 178.0 L233.8 226.6 L271.2 205.0 L285.2 196.9"/>
+            </svg>
+            <figcaption>Pieza 01 / 03 · Vivienda</figcaption>
+          </figure>
+          <figure class="portfolio-frame" role="tabpanel" id="pieza-2" aria-labelledby="pieza-tab-2">
+            <svg class="portfolio-drawing" viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+            <path class="draw pf-line" style="--d:0.00s" pathLength="1" d="M30.0 280.0 L610.0 280.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M40.0 282.0 L30.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M62.0 282.0 L52.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M84.0 282.0 L74.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M106.0 282.0 L96.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M128.0 282.0 L118.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M150.0 282.0 L140.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M172.0 282.0 L162.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M194.0 282.0 L184.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M216.0 282.0 L206.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M238.0 282.0 L228.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M260.0 282.0 L250.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M282.0 282.0 L272.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M304.0 282.0 L294.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M326.0 282.0 L316.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M348.0 282.0 L338.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M370.0 282.0 L360.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M392.0 282.0 L382.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M414.0 282.0 L404.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M436.0 282.0 L426.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M458.0 282.0 L448.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M480.0 282.0 L470.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M502.0 282.0 L492.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M524.0 282.0 L514.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M546.0 282.0 L536.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M568.0 282.0 L558.0 294.0"/>
+            <path class="draw pf-grid" style="--d:0.05s" pathLength="1" d="M590.0 282.0 L580.0 294.0"/>
+            <path class="draw pf-line" style="--d:0.20s" pathLength="1" d="M70.0 280.0 L70.0 246.0 L230.0 246.0 L230.0 280.0"/>
+            <path class="draw pf-line" style="--d:0.20s" pathLength="1" d="M410.0 280.0 L410.0 246.0 L570.0 246.0 L570.0 280.0"/>
+            <path class="draw pf-accent" style="--d:0.40s" pathLength="1" d="M264.0 276.0 L276.0 276.0"/>
+            <path class="draw pf-accent" style="--d:0.40s" pathLength="1" d="M294.0 276.0 L306.0 276.0"/>
+            <path class="draw pf-accent" style="--d:0.40s" pathLength="1" d="M334.0 276.0 L346.0 276.0"/>
+            <path class="draw pf-accent" style="--d:0.40s" pathLength="1" d="M364.0 276.0 L376.0 276.0"/>
+            <path class="draw pf-soft" style="--d:0.50s" pathLength="1" d="M248 270 L248 176 Q248 160 264 160 L376 160 Q392 160 392 176 L392 270"/>
+            <path class="draw pf-soft" style="--d:0.70s" pathLength="1" d="M260.0 200.0 L380.0 200.0"/>
+            <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M266.0 174.0 L292.0 174.0 L292.0 192.0 L266.0 192.0 Z"/>
+            <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M302.0 174.0 L328.0 174.0 L328.0 192.0 L302.0 192.0 Z"/>
+            <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M338.0 174.0 L364.0 174.0 L364.0 192.0 L338.0 192.0 Z"/>
+            <path class="draw pf-line" style="--d:0.60s" pathLength="1" d="M150.0 246.0 L150.0 92.0"/>
+            <path class="draw pf-line" style="--d:0.60s" pathLength="1" d="M490.0 246.0 L490.0 92.0"/>
+            <path class="draw pf-accent" style="--d:0.90s" pathLength="1" d="M60 92 Q150 70 320 104 Q490 70 580 92"/>
+            <path class="draw pf-line" style="--d:1.00s" pathLength="1" d="M60 92 L60 100 M580 92 L580 100"/>
+            <path class="draw pf-grid" style="--d:1.05s" pathLength="1" d="M105.0 84.0 L105.0 100.0"/>
+            <path class="draw pf-grid" style="--d:1.05s" pathLength="1" d="M195.0 92.0 L195.0 100.0"/>
+            <path class="draw pf-grid" style="--d:1.05s" pathLength="1" d="M240.0 92.0 L240.0 100.0"/>
+            <path class="draw pf-grid" style="--d:1.05s" pathLength="1" d="M400.0 92.0 L400.0 100.0"/>
+            <path class="draw pf-grid" style="--d:1.05s" pathLength="1" d="M445.0 92.0 L445.0 100.0"/>
+            <path class="draw pf-grid" style="--d:1.05s" pathLength="1" d="M535.0 84.0 L535.0 100.0"/>
+            <path class="draw pf-accent" style="--d:1.20s" pathLength="1" d="M585.0 246.0 L620.0 246.0"/>
+            <path class="draw pf-accent" style="--d:1.25s" pathLength="1" d="M600.0 246.0 L594.0 238.0 L606.0 238.0 Z"/>
+            <path class="draw pf-soft" style="--d:1.30s" pathLength="1" d="M100 246 L100 230"/>
+            <path class="draw pf-soft" style="--d:1.30s" pathLength="1" d="M120 246 L120 230"/>
+            <path class="draw pf-soft" style="--d:1.30s" pathLength="1" d="M196 246 L196 230"/>
+            <path class="draw pf-soft" style="--d:1.30s" pathLength="1" d="M452 246 L452 230"/>
+            <path class="draw pf-soft" style="--d:1.30s" pathLength="1" d="M520 246 L520 230"/>
+            </svg>
+            <figcaption>Pieza 02 / 03 · Estación ferroviaria</figcaption>
+          </figure>
+          <figure class="portfolio-frame" role="tabpanel" id="pieza-3" aria-labelledby="pieza-tab-3">
+            <svg class="portfolio-drawing" viewBox="0 0 640 360" aria-hidden="true" focusable="false">
+            <path class="draw pf-accent" style="--d:0.10s" pathLength="1" d="M30 120 C150 40 250 180 380 110 S560 60 610 96"/>
+            <path class="draw pf-line" style="--d:0.30s" pathLength="1" d="M30 104 C150 24 250 164 380 94 S560 44 610 80"/>
+            <path class="draw pf-line" style="--d:0.30s" pathLength="1" d="M30 136 C150 56 250 196 380 126 S560 76 610 112"/>
+            <path class="draw pf-grid" style="--d:0.50s" pathLength="1" d="M60 91 L60 111"/>
+            <path class="draw pf-grid" style="--d:0.54s" pathLength="1" d="M120 72 L120 92"/>
+            <path class="draw pf-grid" style="--d:0.58s" pathLength="1" d="M185 85 L185 105"/>
+            <path class="draw pf-grid" style="--d:0.62s" pathLength="1" d="M250 111 L250 131"/>
+            <path class="draw pf-grid" style="--d:0.66s" pathLength="1" d="M315 119 L315 139"/>
+            <path class="draw pf-grid" style="--d:0.70s" pathLength="1" d="M380 100 L380 120"/>
+            <path class="draw pf-grid" style="--d:0.74s" pathLength="1" d="M445 76 L445 96"/>
+            <path class="draw pf-grid" style="--d:0.78s" pathLength="1" d="M510 67 L510 87"/>
+            <path class="draw pf-grid" style="--d:0.82s" pathLength="1" d="M575 75 L575 95"/>
+            <path class="draw pf-grid" style="--d:0.20s" pathLength="1" d="M30 196 L610 196"/>
+            <path class="draw pf-soft" style="--d:0.40s" pathLength="1" d="M30.0 300.0 L80.0 290.0 L120.0 302.0 L170.0 284.0 L220.0 296.0 L270.0 272.0 L320.0 286.0 L370.0 268.0 L420.0 280.0 L470.0 262.0 L520.0 276.0 L570.0 258.0 L610.0 266.0"/>
+            <path class="draw pf-accent" style="--d:0.70s" pathLength="1" d="M30 296 L200 288 Q300 282 400 272 L610 260"/>
+            <path class="draw pf-grid" style="--d:0.30s" pathLength="1" d="M30 320 L610 320"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M30 320 L30 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M88 320 L88 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M146 320 L146 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M204 320 L204 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M262 320 L262 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M320 320 L320 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M378 320 L378 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M436 320 L436 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M494 320 L494 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M552 320 L552 326"/>
+            <path class="draw pf-grid" style="--d:0.35s" pathLength="1" d="M610 320 L610 326"/>
+            <path class="draw pf-line" style="--d:1.00s" pathLength="1" d="M455.0 168.0 L483.6 184.5 L464.5 195.5 L435.9 179.0 Z"/>
+            <path class="draw pf-line" style="--d:1.10s" pathLength="1" d="M455.0 168.0 L455.0 113.0"/>
+            <path class="draw pf-line" style="--d:1.10s" pathLength="1" d="M483.6 184.5 L483.6 129.5"/>
+            <path class="draw pf-line" style="--d:1.10s" pathLength="1" d="M464.5 195.5 L464.5 140.5"/>
+            <path class="draw pf-line" style="--d:1.10s" pathLength="1" d="M435.9 179.0 L435.9 124.0"/>
+            <path class="draw pf-accent" style="--d:1.25s" pathLength="1" d="M455.0 113.0 L483.6 129.5 L464.5 140.5 L435.9 124.0 Z"/>
+            <path class="draw pf-soft" style="--d:1.30s" pathLength="1" d="M435.9 165.2 L464.5 181.8 L483.6 170.8"/>
+            <path class="draw pf-soft" style="--d:1.30s" pathLength="1" d="M435.9 151.5 L464.5 168.0 L483.6 157.0"/>
+            <path class="draw pf-soft" style="--d:1.30s" pathLength="1" d="M435.9 137.8 L464.5 154.2 L483.6 143.2"/>
+            </svg>
+            <figcaption>Pieza 03 / 03 · Corredor vial · Edificio</figcaption>
+          </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-enter executive" id="alcance-ejecutivo" aria-labelledby="executive-title">
       <div class="shell">
         <div class="executive-grid">
           <div class="executive-intro reveal">
@@ -204,58 +441,78 @@
       </div>
     </section>
 
-    <section class="section method" id="metodo">
+    <section class="section section-enter method" id="metodo">
       <div class="shell method-grid">
         <div class="method-heading reveal">
           <p class="kicker">Cómo trabajo</p>
           <h2>Del diagnóstico <em>al proyecto piloto.</em></h2>
           <p>Cada etapa deja un entregable que tu equipo puede usar para decidir el siguiente paso.</p>
         </div>
-        <div class="steps reveal">
-          <details name="metodo" open><summary><span>01</span><h3>Diagnóstico</h3><i aria-hidden="true"></i></summary><div><p>Reviso con tu equipo cómo circulan los entregables, cómo se toman las decisiones y qué herramientas se usan.</p><p><strong>Entregable</strong> · Línea de base y prioridades de mejora.</p></div></details>
-          <details name="metodo"><summary><span>02</span><h3>Estrategia</h3><i aria-hidden="true"></i></summary><div><p>Definimos responsables, procesos y estándares para el primer problema a resolver. Elegimos herramientas en función del flujo de trabajo.</p><p><strong>Entregable</strong> · Hoja de ruta, alcance del piloto y criterios de éxito.</p></div></details>
-          <details name="metodo"><summary><span>03</span><h3>Implementación</h3><i aria-hidden="true"></i></summary><div><p>Configuramos los flujos, los ponemos a prueba en un proyecto activo y capacitamos al equipo con sus propios entregables.</p><p><strong>Entregable</strong> · Piloto en marcha, estándares y capacitación.</p></div></details>
-          <details name="metodo"><summary><span>04</span><h3>Evaluación y mejora</h3><i aria-hidden="true"></i></summary><div><p>Revisamos los indicadores y conversamos con quienes usan el proceso para decidir qué ajustar y dónde tiene sentido replicarlo.</p><p><strong>Entregable</strong> · Revisión del piloto y próximos pasos.</p></div></details>
-        </div>
+        <ol class="timeline reveal">
+          <li class="timeline-item">
+            <span class="timeline-node">01</span>
+            <div class="timeline-copy">
+              <h3>Diagnóstico</h3>
+              <p>Reviso con tu equipo cómo circulan los entregables, cómo se toman las decisiones y qué herramientas se usan.</p>
+              <p class="timeline-deliverable">Entregable · Línea de base y prioridades de mejora.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-node">02</span>
+            <div class="timeline-copy">
+              <h3>Estrategia</h3>
+              <p>Definimos responsables, procesos y estándares para el primer problema a resolver. Elegimos herramientas en función del flujo de trabajo.</p>
+              <p class="timeline-deliverable">Entregable · Hoja de ruta, alcance del piloto y criterios de éxito.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-node">03</span>
+            <div class="timeline-copy">
+              <h3>Implementación</h3>
+              <p>Configuramos los flujos, los ponemos a prueba en un proyecto activo y capacitamos al equipo con sus propios entregables.</p>
+              <p class="timeline-deliverable">Entregable · Piloto en marcha, estándares y capacitación.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-node">04</span>
+            <div class="timeline-copy">
+              <h3>Evaluación y mejora</h3>
+              <p>Revisamos los indicadores y conversamos con quienes usan el proceso para decidir qué ajustar y dónde tiene sentido replicarlo.</p>
+              <p class="timeline-deliverable">Entregable · Revisión del piloto y próximos pasos.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="section about" id="sobre-mi">
-      <div class="shell about-grid">
-        <div class="about-visual reveal">
-          <img class="about-photo" src="assets/mauricio.webp" alt="Retrato de Mauricio Toloza" width="240" height="240" loading="lazy">
-          <div class="brand-stamp"><img src="assets/isotipo_negativo.webp" alt="" width="33" height="46"></div>
-          <div class="about-caption">Arquitectura · Infraestructura · Docencia</div>
-        </div>
-        <div class="about-copy reveal">
-          <p class="kicker">Sobre mí</p>
-          <h2>Soy Mauricio <em>Toloza.</em></h2>
-          <p>Soy arquitecto y docente. Hace más de diez años trabajo en proyectos de edificación e infraestructura, desde la dirección e inspección de obra hasta la implementación de BIM y sistemas de gestión.</p>
-          <p>Trabajo con constructoras, desarrolladoras y estudios que necesitan coordinar equipos, estandarizar la documentación y usar los datos del proyecto para tomar decisiones. En docencia, llevo esas experiencias a ejercicios que los equipos pueden aplicar a su trabajo.</p>
-          <div class="about-links">
-            <a class="text-link" href="#consultas">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="https://ar.linkedin.com/in/mauricio-toloza-6a84816b" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section faq" aria-labelledby="faq-title">
+    <section class="section section-enter faq" aria-labelledby="faq-title">
       <div class="shell method-grid">
         <div class="reveal">
           <p class="kicker">Preguntas frecuentes</p>
           <h2 id="faq-title">Antes de <em>empezar.</em></h2>
         </div>
-        <div class="steps reveal">
-          <details name="preguntas"><summary><h3>¿Qué recibo con el diagnóstico?</h3><i aria-hidden="true"></i></summary><div><p>Una revisión de los procesos, la información, las herramientas y los roles del equipo. Al cierre recibís una hoja de ruta priorizada con el alcance sugerido para el primer piloto.</p></div></details>
-          <details name="preguntas"><summary><h3>¿Podemos trabajar sobre un solo problema?</h3><i aria-hidden="true"></i></summary><div><p>Sí. Podés empezar por un flujo de aprobación, la configuración de un CDE o el seguimiento de entregables. Definimos el alcance a partir de ese problema.</p></div></details>
-          <details name="preguntas"><summary><h3>¿Cómo se cotiza el trabajo?</h3><i aria-hidden="true"></i></summary><div><p>La propuesta se arma según el alcance, el equipo involucrado y los entregables. En la consulta inicial podés indicar si necesitás un diagnóstico, una implementación o una sesión 1 a 1.</p></div></details>
-          <details name="preguntas"><summary><h3>¿Trabajás con equipos chicos?</h3><i aria-hidden="true"></i></summary><div><p>Sí. La cantidad de personas y proyectos, la forma de decidir y las herramientas actuales nos sirven para definir un proceso que el equipo pueda sostener.</p></div></details>
+        <div class="faq-grid reveal">
+          <div class="faq-item">
+            <h3>¿Qué recibo con el diagnóstico?</h3>
+            <p>Una revisión de los procesos, la información, las herramientas y los roles del equipo. Al cierre recibís una hoja de ruta priorizada con el alcance sugerido para el primer piloto.</p>
+          </div>
+          <div class="faq-item">
+            <h3>¿Podemos trabajar sobre un solo problema?</h3>
+            <p>Sí. Podés empezar por un flujo de aprobación, la configuración de un CDE o el seguimiento de entregables. Definimos el alcance a partir de ese problema.</p>
+          </div>
+          <div class="faq-item">
+            <h3>¿Cómo se cotiza el trabajo?</h3>
+            <p>La propuesta se arma según el alcance, el equipo involucrado y los entregables. En la consulta inicial podés indicar si necesitás un diagnóstico, una implementación o una sesión 1 a 1.</p>
+          </div>
+          <div class="faq-item">
+            <h3>¿Trabajás con equipos chicos?</h3>
+            <p>Sí. La cantidad de personas y proyectos, la forma de decidir y las herramientas actuales nos sirven para definir un proceso que el equipo pueda sostener.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section contact" id="consultas" aria-labelledby="contact-title">
+    <section class="section section-enter contact" id="consultas" aria-labelledby="contact-title">
       <div class="shell contact-grid">
         <div class="reveal contact-copy">
           <p class="kicker"><span class="signal" aria-hidden="true"></span> Consultas</p>
