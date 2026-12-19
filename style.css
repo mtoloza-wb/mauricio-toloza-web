@@ -394,6 +394,11 @@ h2 em { color: var(--petrol); }
 .portfolio-ground::before { content: ""; position: absolute; left: 20px; bottom: -5px; width: 2px; height: 11px; background: var(--lime); }
 .portfolio-ground .chainage { position: absolute; left: 30px; bottom: 9px; }
 .portfolio-numeral { display: none; }
+/* pieza 01: modelo BIM animado (modelo3d.js) en lugar del dibujo; la línea de suelo cae al 78% del lienzo */
+.portfolio-modelo { position: absolute; inset: 0; }
+.portfolio-modelo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.portfolio .modelo3d-carga { position: absolute; left: var(--edge, 20px); top: 40%; color: var(--lime); font-size: .72rem; font-weight: 800; letter-spacing: .07em; }
+.modelo3d-fase:not(:empty) { margin-left: 12px; color: #d8e9e3; text-transform: uppercase; }
 .portfolio-caption {
   position: absolute;
   left: 20px;
@@ -466,6 +471,11 @@ h2 em { color: var(--petrol); }
   padding: 0;
   translate: -50% 0;
 }
+.is-horizontal .portfolio-modelo { /* misma caja que los dibujos (corrida +7vw), a todo el alto: el suelo sigue en el 78% */
+  left: calc(50% + 7vw);
+  width: min(86vw, 1280px, calc(var(--stage-h) * 1.1));
+  translate: -50% 0;
+}
 .is-horizontal .portfolio-numeral {
   display: block;
   position: absolute;
@@ -523,6 +533,7 @@ h2 em { color: var(--petrol); }
   .portfolio-track { gap: 28px; }
   .portfolio-piece { aspect-ratio: auto; }
   .portfolio-drawing { position: relative; height: auto; aspect-ratio: 4 / 3; padding: 10% 2% 6%; }
+  .portfolio-modelo { position: relative; inset: auto; width: 100%; aspect-ratio: 4 / 3; }
   .portfolio-ground { top: calc((100vw * .75) * .78); }
   .portfolio-caption { position: static; padding: 16px 20px 0; }
   .portfolio-ground .chainage { bottom: auto; top: 9px; } /* below the line: above it, it would sit on the drawings */

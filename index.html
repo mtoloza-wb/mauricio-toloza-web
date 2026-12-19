@@ -19,6 +19,7 @@
   <script defer src="assets/vendor/lenis.min.js?v=1.1.18"></script>
   <script src="site.js?v=iter3" defer></script>
   <script src="escenas.js?v=iter3" defer></script>
+  <script src="modelo3d.js?v=1" data-three="assets/vendor/three/" defer></script>
   <title>Mauricio Toloza · Ingeniería digital para la construcción</title>
 </head>
 <body id="inicio">
@@ -134,7 +135,6 @@
                 <li><span>03</span> Ingeniería de detalle y cómputo</li>
                 <li><span>04</span> Emisión para construcción</li>
               </ol>
-              <a class="card-detail" href="#alcance-ejecutivo">Ver el detalle de cada etapa <span aria-hidden="true">↓</span></a>
               <a class="card-action" href="#consultas" data-service="proyecto-ejecutivo">Consultar por proyecto ejecutivo <span aria-hidden="true">↗</span></a>
             </div>
           </details>
@@ -212,51 +212,9 @@
           <li class="portfolio-panel" id="pieza-1">
             <figure class="portfolio-piece">
               <span class="portfolio-numeral" aria-hidden="true">01</span>
-              <svg class="portfolio-drawing" viewBox="0 0 640 360" aria-hidden="true" focusable="false">
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M275.9 56.5 L88.8 164.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M299.2 70.0 L112.2 178.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M322.6 83.5 L135.6 191.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M346.0 97.0 L158.9 205.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M369.4 110.5 L182.3 218.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M392.8 124.0 L205.7 232.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M416.1 137.5 L229.1 245.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M439.5 151.0 L252.5 259.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M462.9 164.5 L275.9 272.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M486.3 178.0 L299.2 286.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M509.7 191.5 L322.6 299.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M533.1 205.0 L346.0 313.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M556.4 218.5 L369.4 326.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M275.9 56.5 L556.4 218.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M252.5 70.0 L533.1 232.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M229.1 83.5 L509.7 245.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M205.7 97.0 L486.3 259.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M182.3 110.5 L462.9 272.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M158.9 124.0 L439.5 286.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M135.6 137.5 L416.1 299.5"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M112.2 151.0 L392.8 313.0"/>
-              <path class="draw pf-grid" style="--d:0.00s" pathLength="1" d="M88.8 164.5 L369.4 326.5"/>
-              <path class="draw pf-line" style="--d:0.10s" pathLength="1" d="M346.0 124.0 L486.3 205.0 L392.8 259.0 L252.5 178.0 Z"/>
-              <path class="draw pf-line" style="--d:0.35s" pathLength="1" d="M346.0 124.0 L346.0 53.8"/>
-              <path class="draw pf-line" style="--d:0.35s" pathLength="1" d="M486.3 205.0 L486.3 134.8"/>
-              <path class="draw pf-line" style="--d:0.35s" pathLength="1" d="M392.8 259.0 L392.8 188.8"/>
-              <path class="draw pf-line" style="--d:0.35s" pathLength="1" d="M252.5 178.0 L252.5 107.8"/>
-              <path class="draw pf-line" style="--d:0.60s" pathLength="1" d="M346.0 53.8 L486.3 134.8 L392.8 188.8 L252.5 107.8 Z"/>
-              <path class="draw pf-line" style="--d:0.85s" pathLength="1" d="M346.0 53.8 L299.2 37.6 L252.5 107.8"/>
-              <path class="draw pf-line" style="--d:0.85s" pathLength="1" d="M486.3 134.8 L439.5 118.6 L392.8 188.8"/>
-              <path class="draw pf-accent" style="--d:1.05s" pathLength="1" d="M299.2 37.6 L439.5 118.6"/>
-              <path class="draw pf-accent" style="--d:1.25s" pathLength="1" d="M275.9 191.5 L275.9 140.2 L296.9 152.3 L296.9 203.6"/>
-              <path class="draw pf-soft" style="--d:1.35s" pathLength="1" d="M317.9 191.5 L317.9 164.5 L341.3 178.0 L341.3 205.0 Z"/>
-              <path class="draw pf-soft" style="--d:1.35s" pathLength="1" d="M353.0 211.7 L353.0 184.8 L376.4 198.2 L376.4 225.2 Z"/>
-              <path class="draw pf-soft" style="--d:1.40s" pathLength="1" d="M462.9 194.2 L462.9 167.2 L425.5 188.8 L425.5 215.8 Z"/>
-              <path class="draw pf-soft" style="--d:0.50s" pathLength="1" d="M247.8 94.3 L322.6 137.5 L252.5 178.0 L177.6 134.8 Z"/>
-              <path class="draw pf-soft" style="--d:0.70s" pathLength="1" d="M247.8 94.3 L247.8 43.0"/>
-              <path class="draw pf-soft" style="--d:0.70s" pathLength="1" d="M177.6 134.8 L177.6 83.5"/>
-              <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M247.8 43.0 L322.6 86.2"/>
-              <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M177.6 83.5 L252.5 126.7"/>
-              <path class="draw pf-soft" style="--d:0.80s" pathLength="1" d="M247.8 43.0 L177.6 83.5"/>
-              <path class="draw pf-route" style="--d:1.60s" pathLength="1" d="M149.6 178.0 L233.8 226.6 L271.2 205.0 L285.2 196.9"/>
-              </svg>
-              <span class="portfolio-ground" aria-hidden="true"><span class="chainage">0+000</span></span>
+              <div class="portfolio-modelo" data-modelo3d="assets/modelo/vivienda.glb" role="img" aria-label="Modelo BIM de una vivienda que se construye en secuencia de obra mientras gira y luego se recorre con un corte longitudinal"></div>
+              <span class="modelo3d-carga" aria-hidden="true">Cargando modelo</span>
+              <span class="portfolio-ground" aria-hidden="true"><span class="chainage">0+000<span class="modelo3d-fase" data-fase></span></span></span>
               <figcaption class="portfolio-caption">
                 <span class="portfolio-num" aria-hidden="true">01</span>
                 <span class="portfolio-name">Vivienda<small>Modelo residencial y recorrido</small><a href="https://www.behance.net/gallery/207310817/MTJR-ARQUITECTOS-VIVIENDA-102" target="_blank" rel="noopener noreferrer">Ver caso real ↗</a></span>
@@ -390,7 +348,8 @@
       </nav>
     </section>
 
-    <section class="section executive" id="alcance-ejecutivo" aria-labelledby="executive-title">
+    <!-- Oculta: el detalle del proyecto ejecutivo ya está en la tarjeta de Servicios. Para volver a mostrarla, quitar "hidden". -->
+    <section class="section executive" id="alcance-ejecutivo" aria-labelledby="executive-title" hidden>
       <div class="shell">
         <div class="executive-grid">
           <div class="executive-intro">
