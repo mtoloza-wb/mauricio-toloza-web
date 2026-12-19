@@ -21,6 +21,27 @@
   const CARPINTERIA = ["IfcWindow", "IfcDoor"];
   const TERMINACION = ["IfcRailing", "IfcCovering"];
 
+  // Obra lineal / emplazamiento (data-modo="lineal"): cada capa avanza a lo largo del eje largo de la obra
+  // poche: color de la cara cortada (tierra apagada; obra de hormigón en lima)
+  const TIERRA = 0x2c5a55;
+  const LINEAL = {
+    IfcGeoTerreno: { clave: "A", titulo: "Movimiento de suelos", color: 0x3f7468, poche: TIERRA },
+    IfcGeoTalud: { clave: "B", titulo: "Taludes", color: 0x6b9c84, poche: TIERRA },
+    IfcWall: { clave: "C", titulo: "Muros de contención", color: 0xf4f6f2 },
+    IfcWallStandardCase: { clave: "C", titulo: "Muros de contención", color: 0xf4f6f2 },
+    IfcWallRelleno: { clave: "D", titulo: "Rellenos", color: 0xa99a72, poche: 0x7c6f50 },
+    IfcSlabRelleno: { clave: "D", titulo: "Rellenos", color: 0xa99a72, poche: 0x7c6f50 },
+    IfcSlab: { clave: "E", titulo: "Losas y plateas", color: PAL.losa },
+    IfcGeoPlatea: { clave: "E", titulo: "Losas y plateas", color: PAL.losa, poche: 0x9fb0ab },
+    IfcGeoBalasto: { clave: "F", titulo: "Balasto y vía", color: 0x8c9894, poche: 0x5e6a67 },
+    IfcSlabBalasto: { clave: "F", titulo: "Balasto y vía", color: 0x8c9894, poche: 0x5e6a67 },
+    IfcGeoCalzada: { clave: "G", titulo: "Calzada", color: 0x34474b, poche: 0x1d2a2d },
+    IfcSlabAsfalto: { clave: "G", titulo: "Calzada", color: 0x34474b, poche: 0x1d2a2d },
+    IfcGeoVereda: { clave: "H", titulo: "Veredas y canteros", color: 0xdfe9e5, poche: 0xb7c4bf },
+    IfcGeoCantero: { clave: "H", titulo: "Veredas y canteros", color: 0x5f8a4e, poche: TIERRA }
+  };
+  const LINEAL_OTRO = { clave: "P", titulo: "Equipamiento", color: PAL.equipo };
+
   const clamp = v => Math.max(0, Math.min(1, v));
   const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
   const mix = (a, b, k) => a + (b - a) * k;
@@ -62,6 +83,7 @@
 
   function mount(host, opts) {
     opts = opts || {};
+    const lineal = opts.modo === "lineal";
     const quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const suelo = opts.suelo != null ? opts.suelo : 0.78;   // altura en pantalla de la línea de suelo (0 arriba, 1 abajo)
 
@@ -115,6 +137,9 @@
       const mira = new THREE.Vector3(centro.x, nivel0, centro.z);
       camera.position.set(mira.x + d * Math.cos(elev) * 0.7071, mira.y + d * Math.sin(elev), mira.z + d * Math.cos(elev) * 0.7071);
       camera.lookAt(mira);
+      // rango de la cámara según el tamaño de la obra (un emplazamiento de cientos de metros queda lejos)
+      camera.near = Math.max(0.5, (d - radio * 1.2) * 0.5);
+      camera.far = d + radio * 1.5 + alto + 50;
       // el suelo del modelo cae sobre la línea de suelo de la pieza
       // centro horizontal del modelo: --modelo-centro-x en CSS (0 izquierda, 1 derecha; 0.5 por defecto)
       const cx = parseFloat(getComputedStyle(host).getPropertyValue("--modelo-centro-x")) || 0.5;
@@ -137,6 +162,10 @@
       }
       if (quieto || !visible) render();
     }
+
+    // obra lineal: tránsito (autos y tren) desde un JSON aparte; si no está, el modelo se anima igual
+    const traficoP = lineal && opts.trafico ? fetch(opts.trafico).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+    let trafico = null;
 
     new THREE.GLTFLoader().load(opts.url, gltf => {
       const modelo = gltf.scene;
@@ -171,6 +200,8 @@
         }
         const alfa = Math.atan2(sy, cx) / 4;
         modelo.rotation.y = -alfa;
+        // obra lineal: cientos de metros de largo y pocos de alto; se exagera la vertical para que se lean taludes y muros
+        if (lineal) modelo.scale.y = opts.exageracion || 2.5;
         modelo.updateMatrixWorld(true);
       }
       // cajas exactas en el modelo ya enderezado (vértice por vértice: la caja local rotada quedaría inflada)
@@ -181,6 +212,7 @@
         for (let i = 0; i < pos.count; i++) c.caja.expandByPoint(v.fromBufferAttribute(pos, i).applyMatrix4(c.m.matrixWorld));
         if (esMuro(c)) muros.union(c.caja);
       }
+      if (lineal) { muros.makeEmpty(); for (const c of crudo) muros.union(c.caja); }
       const huella = muros.clone().expandByVector(new THREE.Vector3(2.5, 0, 2.5));
 
       // Niveles = cotas donde se acumula más superficie de losa (caras superiores). Las mallas vienen
@@ -205,39 +237,61 @@
           }
         }
       }
-      const grupos = [];
-      [...bins.entries()].sort((p, q) => p[0] - q[0]).forEach(([k, area]) => {
-        const y = k / 10, g = grupos[grupos.length - 1];
-        if (g && y - g.hasta <= 0.8) { g.hasta = y; g.area += area; if (area > g.pico) { g.pico = area; g.y = y; } }
-        else grupos.push({ y, hasta: y, area, pico: area });
-      });
-      const mayorG = Math.max(1, ...grupos.map(g => g.area));
-      // la cota del nivel es la de la cara más extensa del grupo, bajada al fondo de la losa (~20 cm)
-      const niveles = grupos.filter(g => g.area > mayorG * 0.3).map(g => g.y - 0.2);
+      // Picos de superficie de losa (ventana de ±30 cm). Se toman de mayor a menor, separados al menos
+      // 2,2 m: así una rampa de cochera, que reparte losa entre el subsuelo y la planta baja, no los funde.
+      const ventana = k => { let a = 0; for (let d = -3; d <= 3; d++) a += bins.get(k + d) || 0; return a; };
+      const picoCerca = k => { let m = k; for (let d = -3; d <= 3; d++) if ((bins.get(k + d) || 0) > (bins.get(m) || 0)) m = k + d; return m / 10; };
+      const candidatos = [...bins.keys()].map(k => ({ y: picoCerca(k), area: ventana(k), propia: bins.get(k) }))
+        .sort((p, q) => q.area - p.area || q.propia - p.propia);
+      const mayorG = Math.max(1, candidatos.length ? candidatos[0].area : 1);
+      const elegidos = [];
+      for (const c of candidatos) {
+        if (c.area < mayorG * 0.15) break;
+        if (elegidos.every(e => Math.abs(e.y - c.y) >= 2.2)) elegidos.push(c);
+      }
+      elegidos.sort((p, q) => p.y - q.y);
+      const niveles = elegidos.map(g => g.y - 0.2);
       if (!niveles.length) niveles.push(muros.min.y);
-      nivel0 = niveles[0];
+      nivel0 = lineal ? muros.min.y : niveles[0];
       const nivelDe = y => { let k = 0; niveles.forEach((n, i) => { if (n <= y + 0.35) k = i; }); return k; };
-      const nombreNivel = k => k === 0 ? "planta baja" : k === niveles.length - 1 && k > 1 ? "cubierta" : niveles.length <= 3 ? "planta alta" : `piso ${k}`;
+      // planta baja = el nivel más cercano a la cota 0 del modelo; por debajo, subsuelos
+      let kPB = 0;
+      niveles.forEach((n, i) => { if (Math.abs(n) < Math.abs(niveles[kPB])) kPB = i; });
+      const arriba = niveles.length - 1 - kPB;
+      const nombreNivel = k => {
+        if (k < kPB) return kPB - k > 1 ? `subsuelo ${kPB - k}` : "subsuelo";
+        if (k === kPB) return "planta baja";
+        if (k === niveles.length - 1 && arriba > 1) return "cubierta";
+        return arriba <= 2 ? "planta alta" : `piso ${k - kPB}`;
+      };
 
+      const tamH = muros.getSize(new THREE.Vector3());
+      const dirLargo = tamH.x >= tamH.z ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+      const sobreEje = (b, f) => f(dirLargo.x * b.min.x + dirLargo.z * b.min.z, dirLargo.x * b.max.x + dirLargo.z * b.max.z);
       for (const c of crudo) {
         const { m, cls, sis, geoF, caja } = c;
         // fuera: terreno y todo lo que queda lejos de la huella (vegetación, cercos)
         const lejos = caja.min.x > huella.max.x || caja.max.x < huella.min.x || caja.min.z > huella.max.z || caja.max.z < huella.min.z ||
           (sis === "equipamiento" && (caja.min.x < huella.min.x || caja.max.x > huella.max.x || caja.min.z < huella.min.z || caja.max.z > huella.max.z));
-        if (sis === "terreno" || lejos) { m.visible = false; geoF.dispose(); continue; }
+        if (!lineal && (sis === "terreno" || lejos)) { m.visible = false; geoF.dispose(); continue; }
 
         let clave, sub = 0;
-        if (sis === "estructura") {
+        const L = lineal ? (LINEAL[cls] || LINEAL_OTRO) : null;
+        if (L) clave = L.clave;
+        else if (sis === "estructura") {
           sub = SUB_ESTRUCTURA[cls];
           clave = caja.max.y <= nivel0 + 0.15 ? "F" : "E" + String(nivelDe(caja.min.y)).padStart(2, "0");
         } else clave = { cerramiento: "M", carpinteria: "N", terminacion: "O", equipamiento: "P" }[sis];
 
         const planoRelleno = new THREE.Plane(new THREE.Vector3(0, -1, 0), -1e3);
         const planoBorde = new THREE.Plane(new THREE.Vector3(0, -1, 0), -1e3);
-        const r = relleno(cls, sis, m.material);
-        const solido = !r.vidrio && (sis === "estructura" || sis === "cerramiento");
+        const r = L ? { color: L.color } : relleno(cls, sis, m.material);
+        const solido = L ? true : !r.vidrio && (sis === "estructura" || sis === "cerramiento");
+        // obra lineal: las superficies drapeadas (terreno, calzadas, veredas) van con sombreado suave
+        const suave = lineal && cls.indexOf("IfcGeo") === 0 && cls !== "IfcGeoBalasto";
+        if (suave) m.geometry.computeVertexNormals();
         m.material = new THREE.MeshStandardMaterial({
-          color: r.color, roughness: 0.82, metalness: 0, flatShading: true,
+          color: r.color, roughness: 0.82, metalness: 0, flatShading: !suave,
           side: solido ? THREE.FrontSide : THREE.DoubleSide,
           transparent: !!r.vidrio, opacity: r.opacity || 1, depthWrite: !r.vidrio,
           polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
@@ -246,7 +300,9 @@
         // poché: las caras interiores de los sólidos sólo se ven donde el corte los abre
         let poche = null;
         if (solido) {
-          poche = new THREE.Mesh(m.geometry, new THREE.MeshBasicMaterial({ color: PAL.lima, side: THREE.BackSide, clippingPlanes: [planoRelleno, corte] }));
+          // el poché va más atrás que el relleno: a distancia, la cara inferior de una capa fina no le gana a la superior
+          poche = new THREE.Mesh(m.geometry, new THREE.MeshBasicMaterial({ color: (L && L.poche) || PAL.lima, side: THREE.BackSide,
+            polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 8, clippingPlanes: [planoRelleno, corte] }));
           poche.visible = false;
           m.add(poche);
         }
@@ -254,16 +310,25 @@
           new THREE.LineBasicMaterial({ color: PAL.lima, transparent: true, opacity: 0, clippingPlanes: [planoBorde, corte] }));
         m.add(bordes);
         geoF.dispose();
-        piezas.push({ m, cls, sis, clave, sub, bordes, poche, planoRelleno, planoBorde, minY: caja.min.y - 0.02, maxY: caja.max.y + 0.02, inicio: 0, orden: 0 });
+        const pieza = { m, cls, sis, clave, sub, bordes, poche, planoRelleno, planoBorde, minY: caja.min.y - 0.02, maxY: caja.max.y + 0.02, inicio: 0, orden: 0 };
+        if (lineal) {
+          // avance a lo largo del eje: se conserva lo que queda detrás del frente de obra (u <= frente)
+          pieza.local = new THREE.Plane(dirLargo.clone().negate(), 0);
+          sobreEje(caja, (a, b) => { pieza.minY = Math.min(a, b) - 0.5; pieza.maxY = Math.max(a, b) + 0.5; });
+          pieza.terreno = cls === "IfcGeoTerreno";
+        }
+        piezas.push(pieza);
       }
 
       // Secuencia constructiva: fundaciones, estructura nivel por nivel, muros, carpinterías, terminaciones, equipamiento
-      const titulo = k => k === "F" ? "Fundaciones" : k[0] === "E" ? "Estructura · " + nombreNivel(+k.slice(1)) :
+      const tituloLineal = {};
+      if (lineal) { for (const v of Object.values(LINEAL)) tituloLineal[v.clave] = v.titulo; tituloLineal.P = LINEAL_OTRO.titulo; }
+      const titulo = k => lineal ? tituloLineal[k] : k === "F" ? "Fundaciones" : k[0] === "E" ? "Estructura · " + nombreNivel(+k.slice(1)) :
         { M: "Muros y cerramientos", N: "Carpinterías", O: "Terminaciones", P: "Equipamiento" }[k];
-      const rango = k => k === "F" ? 0 : k[0] === "E" ? 1 + +k.slice(1) : { M: 100, N: 101, O: 102, P: 103 }[k];
+      const rango = k => lineal ? k.charCodeAt(0) : k === "F" ? 0 : k[0] === "E" ? 1 + +k.slice(1) : { M: 100, N: 101, O: 102, P: 103 }[k];
       const claves = [...new Set(piezas.map(p => p.clave))].sort((a, b) => rango(a) - rango(b));
       let t = 0.3;
-      const DUR_PIEZA = 0.5;   // la obra dura lo que una vuelta a velocidad tranquila (~9 s), después el corte (~4 s)
+      const DUR_PIEZA = lineal ? 0.85 : 0.5;   // la obra dura lo que una vuelta a velocidad tranquila (~9 s), después el corte (~4 s)
       claves.forEach((k, i) => {
         const grupo = piezas.filter(p => p.clave === k).sort((a, b) => a.sub - b.sub || a.minY - b.minY);
         const reparto = Math.min(0.5, 0.05 * (grupo.length - 1));
@@ -276,7 +341,8 @@
       const fin = t;
       const finObra = fin + 0.55;   // termina de rellenarse la última pieza
       // el corte barre la casa de punta a punta y la deja vacía: el ciclo vuelve a empezar desde cero, sin salto
-      T = { obra: finObra, corteIn: finObra + 0.6, corteFin: finObra + 4.4 };
+      const sosten = lineal ? 2.6 : 0.6;
+      T = { obra: finObra, corteIn: finObra + sosten, corteFin: finObra + sosten + 3.8 };
       T.loop = T.corteFin + 0.6;
 
       // Eje del corte longitudinal: el lado largo de la huella; el plano corta en el sentido del largo
@@ -284,6 +350,7 @@
       muros.getCenter(centro);
       const largoEnX = tam.x >= tam.z;
       eje = largoEnX ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);   // normal del plano = eje corto
+      if (lineal) eje = largoEnX ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);   // obra lineal: secciones transversales a lo largo de la traza
       // recorrido del corte: de un borde al otro de todo lo visible, medido sobre el eje corto
       ejeMin = Infinity; ejeMax = -Infinity;
       for (const c of crudo) if (c.m.visible) {
@@ -316,7 +383,7 @@
         for (const x of [c.caja.min.x, c.caja.max.x]) for (const z of [c.caja.min.z, c.caja.max.z])
           radio = Math.max(radio, Math.hypot(x - centro.x, z - centro.z));
       // grilla de piso circular (gira con la casa sin que asomen esquinas por debajo de la línea de suelo)
-      {
+      if (!lineal) {
         const R = radio * 1.08, paso = 1.5, pts = [];
         for (let x = -Math.floor(R / paso) * paso; x <= R; x += paso) {
           const h = Math.sqrt(Math.max(0, R * R - x * x));
@@ -332,6 +399,7 @@
       listo = true;
       encuadrar();
       if (opts.onReady) opts.onReady();
+      traficoP.then(d => { if (d) armarTrafico(d, modelo); });
     }, xhr => { if (opts.onProgress) opts.onProgress(xhr.loaded, xhr.total); },
     err => { if (opts.onError) opts.onError(err); else console.error(err); });
 
@@ -351,14 +419,23 @@
       rig.updateMatrixWorld(true);
 
       for (const p of piezas) {
-        const kb = ease((t - p.inicio) / 0.5);
-        const kr = ease((t - p.inicio - 0.25) / 0.55);
-        p.planoRelleno.constant = mix(p.minY, p.maxY, kr);
-        p.planoBorde.constant = mix(p.minY, p.maxY, kb);
+        const dB = lineal ? 0.9 : 0.5, dR = lineal ? 0.95 : 0.55;
+        const kb = ease((t - p.inicio) / dB);
+        const kr = ease((t - p.inicio - 0.25) / dR);
+        if (p.local) {
+          p.local.constant = mix(p.minY, p.maxY, kr);
+          p.planoRelleno.copy(p.local).applyMatrix4(rig.matrixWorld);
+          p.local.constant = mix(p.minY, p.maxY, kb);
+          p.planoBorde.copy(p.local).applyMatrix4(rig.matrixWorld);
+        } else {
+          p.planoRelleno.constant = mix(p.minY, p.maxY, kr);
+          p.planoBorde.constant = mix(p.minY, p.maxY, kb);
+        }
         const kq = ease((t - p.inicio - 0.8) / 0.8);
         const mat = p.bordes.material;
         mat.color.copy(lima).lerp(reposo, kq);
-        const pico = p.sis === "equipamiento" ? 0.5 : 0.95, resto = p.sis === "equipamiento" ? 0 : 0.3;
+        const pico = p.terreno ? 0.5 : p.sis === "equipamiento" ? 0.5 : 0.95;
+        const resto = p.terreno || p.sis === "equipamiento" || (lineal && p.cls.indexOf("IfcGeo") === 0) ? 0 : 0.3;
         mat.opacity = kb > 0 ? mix(pico, resto, kq) : 0;
         p.bordes.visible = mat.opacity > 0.01;
       }
@@ -376,12 +453,104 @@
       corteLocal.constant = t < T.corteIn ? 1e4 : frente;
       corte.copy(corteLocal).applyMatrix4(rig.matrixWorld);
       for (const p of piezas) if (p.poche) p.poche.visible = kc > 0.001;
+      if (trafico) { rig.updateMatrixWorld(true); moverTrafico(t); }
 
       let fase = "";
       for (const paso of pasos) if (t >= paso.inicio) fase = paso.texto;
-      if (t >= T.obra) fase = "Modelo coordinado";
-      if (t >= T.corteIn) fase = "Corte longitudinal";
+      if (t >= T.obra) fase = lineal ? "Obra en servicio" : "Modelo coordinado";
+      if (t >= T.corteIn) fase = lineal ? "Secciones transversales" : "Corte longitudinal";
       if (fase !== faseActual) { faseActual = fase; if (opts.onPhase) opts.onPhase(fase); }
+    }
+
+    // ---- tránsito (obra lineal): todo es función del tiempo del ciclo, así __ir(t) es determinista ----
+    function armarTrafico(d, modelo) {
+      const exag = modelo.scale.y || 1;
+      const pc = piezas.find(p => p.cls === "IfcGeoCalzada"), pb = piezas.find(p => p.cls === "IfcGeoBalasto");
+      if (!pc || !pb) return;
+      const caja = new THREE.Group();   // dentro del modelo (hereda el enderezado) sin la exageración vertical
+      caja.scale.y = 1 / exag;
+      modelo.add(caja);
+      // planos de borde, en coordenadas del modelo: los vehículos entran y salen por los bordes de la obra
+      const borde = (nx, c) => ({ local: new THREE.Plane(new THREE.Vector3(nx, 0, 0), c), mundo: new THREE.Plane() });
+      const v = d.via, X = 197;
+      const bAutos = [borde(1, X), borde(-1, X)], bTren = [borde(1, -v.x0), borde(-1, v.x1)];
+      const clipAutos = [pc.planoRelleno, corte, ...bAutos.map(b => b.mundo)];
+      const clipTren = [pb.planoRelleno, corte, ...bTren.map(b => b.mundo)];
+      const mat = (color, clip) => new THREE.MeshBasicMaterial({ color, clippingPlanes: clip });
+      const caja3 = (w, h, l, m, y0) => { const g = new THREE.BoxGeometry(l, h, w); g.translate(0, y0 + h / 2, 0); return new THREE.Mesh(g, m); };
+
+      // vía: cuatro rieles (líneas de un píxel no titilan como cintas finas)
+      const yR = (v.y + 0.15) * exag, pts = [];
+      for (const z of v.vias) for (const dz of [-1.2, 1.2]) pts.push(v.x0, yR, z + dz, v.x1, yR, z + dz);
+      const rg = new THREE.BufferGeometry(); rg.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      caja.add(new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: PAL.muro, clippingPlanes: [pb.planoRelleno, corte] })));
+
+      // tren: 4 coches oscuros sobre el balasto claro, con una franja lima en el techo y el frente lima
+      const tren = new THREE.Group(), cuerpo = mat(PAL.petroleo, clipTren), techo = mat(PAL.lima, clipTren), nariz = mat(PAL.lima, clipTren);
+      const LC = 22, GAP = 1, NC = 4, LT = NC * LC + (NC - 1) * GAP;
+      for (let i = 0; i < NC; i++) {
+        const c = new THREE.Group(); c.position.x = -i * (LC + GAP) - LC / 2;
+        c.add(caja3(4.6, 5.2, LC, cuerpo, 0), caja3(1.2, 0.4, LC - 2, techo, 5.2));
+        if (i === 0) { const n = caja3(4.3, 3.0, 1.2, nariz, 1.2); n.position.x = LC / 2 - 0.5; c.add(n); }
+        tren.add(c);
+      }
+      tren.position.set(0, yR + 0.3, v.vias[v.tren.via]);
+      if (v.tren.sentido < 0) tren.rotation.y = Math.PI;
+      caja.add(tren);
+
+      // autos: cuerpo lima con cabina petróleo, agrandados para que se lean a esta escala
+      const cuerpoA = mat(PAL.lima, clipAutos), cabina = mat(PAL.petroleo, clipAutos);
+      const rutas = d.rutas.map(r => {
+        const P = r.puntos.map(q => new THREE.Vector3(q[0], q[1] * exag, q[2]));
+        const S = [0]; for (let i = 1; i < P.length; i++) S.push(S[i - 1] + Math.hypot(P[i].x - P[i - 1].x, P[i].z - P[i - 1].z));
+        const autos = [];
+        for (let i = 0; i < r.autos; i++) {
+          const a = new THREE.Group();
+          a.add(caja3(4.0, 2.2, 10, cuerpoA, 0), caja3(3.4, 1.2, 5, cabina, 2.2));
+          caja.add(a); autos.push(a);
+        }
+        return { id: r.id, P, S, L: S[S.length - 1], autos };
+      });
+      const VA = 28, VT = 70;
+      const tHero = T.obra + 1.8;   // el tren entra con la obra terminada y cruza el puente poco después
+      // fase de cada auto; el primero de la ruta del bajo pasa bajo el puente cuando el tren lo cruza
+      const h = d.hero;
+      for (const r of rutas) {
+        let s0 = 0;
+        if (h && r.id === h.ruta) {
+          let best = Infinity;
+          r.P.forEach((q, i) => { const e = Math.hypot(q.x - h.x, q.z - h.z); if (e < best) { best = e; s0 = r.S[i]; } });
+          s0 -= VA * tHero;
+        }
+        r.s0 = s0;
+      }
+      const xHero = h ? h.x + 2 : 37;
+      trafico = { caja, tren, rutas, bAutos, bTren, LT, VA, VT, tHero, xHero };
+      info.tHero = +tHero.toFixed(2);
+    }
+    function enRuta(r, s, out) {
+      s = ((s % r.L) + r.L) % r.L;
+      let lo = 0, hi = r.S.length - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (r.S[m] <= s) lo = m; else hi = m; }
+      const a = r.P[lo], b = r.P[hi], k = (s - r.S[lo]) / Math.max(1e-6, r.S[hi] - r.S[lo]);
+      out.position.set(mix(a.x, b.x, k), mix(a.y, b.y, k), mix(a.z, b.z, k));
+      out.rotation.y = Math.atan2(-(b.z - a.z), b.x - a.x);
+    }
+    function moverTrafico(t) {
+      const tr = trafico, mw = tr.caja.parent.matrixWorld;
+      for (const b of tr.bAutos.concat(tr.bTren)) b.mundo.copy(b.local).applyMatrix4(mw);
+      const veh = [];
+      for (const r of tr.rutas) r.autos.forEach((a, i) => {
+        enRuta(r, r.s0 + i * r.L / r.autos.length + tr.VA * t, a);
+        veh.push({ id: r.id + i, x: +a.position.x.toFixed(1), y: +(a.position.y / (tr.caja.parent.scale.y || 1)).toFixed(2), z: +a.position.z.toFixed(1), rumbo: +a.rotation.y.toFixed(2) });
+      });
+      // el frente del tren: su mitad pasa por el puente en tHero
+      const sen = tr.tren.rotation.y ? -1 : 1;
+      const xf = tr.xHero + sen * (tr.LT / 2 + tr.VT * (t - tr.tHero));
+      tr.tren.position.x = xf;
+      tr.tren.visible = xf > -1e3 && xf - tr.LT < 1e3;
+      veh.push({ id: "tren", x: +xf.toFixed(1), y: 0, z: +tr.tren.position.z.toFixed(1), rumbo: 0 });
+      info.vehiculos = veh;
     }
 
     function render() { renderer.render(scene, camera); }
@@ -434,6 +603,8 @@
           mount(el, {
             url: el.dataset.modelo3d,
             suelo: el.dataset.suelo ? +el.dataset.suelo : undefined,
+            modo: el.dataset.modo,
+            trafico: el.dataset.trafico,
             onProgress: (a, b) => { if (carga) carga.textContent = b ? `Cargando modelo · ${Math.round(a / b * 100)}%` : `Cargando modelo · ${(a / 1048576).toFixed(1)} MB`; },
             onReady: () => { if (carga) carga.remove(); },
             onPhase: f => { if (fase) fase.textContent = f; },
